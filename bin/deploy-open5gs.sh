@@ -1,6 +1,7 @@
 #!/bin/bash
 set -ex
-
+exec >> /local/logs/setup.log
+exec 2>&1
 
 sudo apt update
 sudo apt install gnupg

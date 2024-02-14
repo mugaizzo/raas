@@ -18,7 +18,6 @@ node_os = [ "urn:publicid:IDN+emulab.net+image+emulab-ops//UBUNTU22-64-STD", "ur
 
 BIN_PATH = "/local/repository/bin"
 OPEN5GS_DEPLOY_SCRIPT = os.path.join(BIN_PATH, "deploy-open5gs.sh")
-OPEN5GS_INSTALLATION = "sudo -u `geni-get user_urn | cut -f4 -d+` -Hi sudo /bin/sh -c '" + OPEN5GS_DEPLOY_SCRIPT +" >/local/logs/setup.log 2>&1'"
 
 pc.defineParameter(
     name="node1type",
@@ -65,14 +64,14 @@ request = pc.makeRequestRSpec()
 node = request.RawPC("node")
 node.hardware_type = params.node1type
 node.disk_image = params.node1_ostype
-node.addService(rspec.Execute(shell="bash", command=OPEN5GS_INSTALLATION))
+node.addService(rspec.Execute(shell="bash", command=OPEN5GS_DEPLOY_SCRIPT))
 
 
 
 node2 = request.RawPC("node2")
 node2.hardware_type = params.node2type
 node2.disk_image = params.node2_ostype
-node2.addService(rspec.Execute(shell="bash", command=OPEN5GS_INSTALLATION))
+node2.addService(rspec.Execute(shell="bash", command=OPEN5GS_DEPLOY_SCRIPT))
 
 
 
