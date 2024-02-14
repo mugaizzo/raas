@@ -18,7 +18,7 @@ node_os = [ "urn:publicid:IDN+emulab.net+image+emulab-ops//UBUNTU22-64-STD", "ur
 
 BIN_PATH = "/local/repository/bin"
 OPEN5GS_DEPLOY_SCRIPT = os.path.join(BIN_PATH, "deploy-open5gs.sh")
-OPEN5GS_INSTALLATION = "sudo -u `geni-get user_urn | cut -f4 -d+` -Hi /bin/sh -c '" + OPEN5GS_DEPLOY_SCRIPT +" >/local/logs/setup.log 2>&1'"
+OPEN5GS_INSTALLATION = "sudo -u `geni-get user_urn | cut -f4 -d+` -Hi sudo /bin/sh -c '" + OPEN5GS_DEPLOY_SCRIPT +" >/local/logs/setup.log 2>&1'"
 
 pc.defineParameter(
     name="node1type",
