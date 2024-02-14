@@ -16,8 +16,6 @@ node_types = [
 node_os = [ "urn:publicid:IDN+emulab.net+image+emulab-ops//UBUNTU22-64-STD", "urn:publicid:IDN+emulab.net+image+emulab-ops//CENTOS8S-64-STD", "urn:publicid:IDN+emulab.net+image+emulab-ops//CENTOS9S-64-STD"]
 
 
-BIN_PATH = "/local/repository/bin"
-OPEN5GS_DEPLOY_SCRIPT = os.path.join(BIN_PATH, "deploy-open5gs.sh")
 
 pc.defineParameter(
     name="node1type",
@@ -64,14 +62,15 @@ request = pc.makeRequestRSpec()
 node = request.RawPC("node")
 node.hardware_type = params.node1type
 node.disk_image = params.node1_ostype
-node.addService(rspec.Execute(shell="bash", command=OPEN5GS_DEPLOY_SCRIPT + ">/local/logs/setup.log 2>&1"))
+node.addService(rspec.Execute(shell="bash", command="/local/repository/bin/deploy-open5gs.sh >/local/logs/setup.log 2>&1"))
 
 
 
 node2 = request.RawPC("node2")
 node2.hardware_type = params.node2type
 node2.disk_image = params.node2_ostype
-node2.addService(rspec.Execute(shell="bash", command=OPEN5GS_DEPLOY_SCRIPT + ">/local/logs/setup.log 2>&1"))
+node2.addService(rspec.Execute(shell="bash", command="/local/repository/bin/deploy-open5gs.sh >/local/logs/setup.log 2>&1"))
+
 
 
 
