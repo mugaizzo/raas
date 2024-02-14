@@ -62,14 +62,14 @@ request = pc.makeRequestRSpec()
 node = request.RawPC("node")
 node.hardware_type = params.node1type
 node.disk_image = params.node1_ostype
-node.addService(rspec.Execute(shell="bash", command="/local/repository/bin/deploy-open5gs.sh"))
+node.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/deploy-open5gs.sh"))
 
 
 
 node2 = request.RawPC("node2")
 node2.hardware_type = params.node2type
 node2.disk_image = params.node2_ostype
-node2.addService(rspec.Execute(shell="bash", command="/local/repository/bin/deploy-open5gs.sh"))
+node2.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/deploy-open5gs.sh"))
 
 
 
