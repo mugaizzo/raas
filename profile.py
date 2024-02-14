@@ -20,21 +20,36 @@ BIN_PATH = "/local/repository/bin"
 OPEN5GS_DEPLOY_SCRIPT = os.path.join(BIN_PATH, "deploy-open5gs.sh")
 
 pc.defineParameter(
-    name="nodetype",
-    description="Type of compute node to used.",
+    name="node1type",
+    description="Type of compute node to used for node 1",
+    typ=portal.ParameterType.STRING,
+    defaultValue=node_types[0],
+    legalValues=node_types,
+)
+pc.defineParameter(
+    name="node2type",
+    description="Type of compute node to used for node 2",
     typ=portal.ParameterType.STRING,
     defaultValue=node_types[0],
     legalValues=node_types,
 )
 
+
 pc.defineParameter(
-    name="ostype",
-    description="Type of OS to used.",
+    name="node1_ostype",
+    description="Type of OS to used for node 1",
     typ=portal.ParameterType.STRING,
     defaultValue=node_os[0],
     legalValues=node_os,
 )
 
+pc.defineParameter(
+    name="node2_ostype",
+    description="Type of OS to used for node 2",
+    typ=portal.ParameterType.STRING,
+    defaultValue=node_os[0],
+    legalValues=node_os,
+)
 
 
 
@@ -47,14 +62,14 @@ request = pc.makeRequestRSpec()
 
 
 node = request.RawPC("node")
-node.hardware_type = params.nodetype
-node.disk_image = params.ostype
+node.hardware_type = params.node1type
+node.disk_image = params.node1_ostype
 node.addService(rspec.Execute(shell="bash", command=OPEN5GS_DEPLOY_SCRIPT))
 
 
 node2 = request.RawPC("node2")
-node2.hardware_type = params.nodetype
-node2.disk_image = params.ostype
+node2.hardware_type = params.node2type
+node2.disk_image = params.node2_ostype
 node2.addService(rspec.Execute(shell="bash", command=OPEN5GS_DEPLOY_SCRIPT))
 
 
