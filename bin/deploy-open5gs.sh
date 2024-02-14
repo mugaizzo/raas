@@ -29,5 +29,5 @@ sudo apt install -y python3-pip python3-setuptools python3-wheel ninja-build bui
 
 sudo git clone https://github.com/open5gs/open5gs /var/tmp/open5gs
 cd /var/tmp/open5gs
-meson build --prefix=`pwd`/install
-ninja -C build install
+sudo meson build --prefix=`pwd`/install
+sudo ninja -C build install
