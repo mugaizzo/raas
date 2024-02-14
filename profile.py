@@ -52,7 +52,7 @@ node.disk_image = params.ostype
 node.addService(rspec.Execute(shell="bash", command=OPEN5GS_DEPLOY_SCRIPT))
 
 
-node2 = request.RawPC("node")
+node2 = request.RawPC("node2")
 node2.hardware_type = params.nodetype
 node2.disk_image = params.ostype
 node2.addService(rspec.Execute(shell="bash", command=OPEN5GS_DEPLOY_SCRIPT))
