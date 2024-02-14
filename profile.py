@@ -1,0 +1,76 @@
+import os
+import geni.portal as portal
+import geni.rspec.pg as rspec
+import geni.urn as URN
+import geni.rspec.emulab.pnext as PN
+
+
+pc = portal.Context()
+
+node_types = [
+    ("d430", "Emulab, d430"),
+    ("d740", "Emulab, d740"),
+]
+
+
+node_os = [ "urn:publicid:IDN+emulab.net+image+emulab-ops//UBUNTU22-64-STD", "urn:publicid:IDN+emulab.net+image+emulab-ops//CENTOS8S-64-STD", "urn:publicid:IDN+emulab.net+image+emulab-ops//CENTOS9S-64-STD"]
+
+
+BIN_PATH = "/local/repository/bin"
+OPEN5GS_DEPLOY_SCRIPT = os.path.join(BIN_PATH, "deploy-open5gs.sh")
+
+pc.defineParameter(
+    name="nodetype",
+    description="Type of compute node to used.",
+    typ=portal.ParameterType.STRING,
+    defaultValue=node_types[0],
+    legalValues=node_types,
+)
+
+pc.defineParameter(
+    name="ostype",
+    description="Type of OS to used.",
+    typ=portal.ParameterType.STRING,
+    defaultValue=node_os[0],
+    legalValues=node_os,
+)
+
+
+
+
+
+params = pc.bindParameters()
+pc.verifyParameters()
+request = pc.makeRequestRSpec()
+
+
+
+
+node = request.RawPC("node")
+node.hardware_type = params.nodetype
+node.disk_image = params.ostype
+node.addService(rspec.Execute(shell="bash", command=OPEN5GS_DEPLOY_SCRIPT))
+
+
+node2 = request.RawPC("node")
+node2.hardware_type = params.nodetype
+node2.disk_image = params.ostype
+node2.addService(rspec.Execute(shell="bash", command=OPEN5GS_DEPLOY_SCRIPT))
+
+
+
+
+
+iface1 = node.addInterface("to_operator_B")
+iface1.component_id = "eth1"
+iface1.addAddress(rspec.IPv4Address("10.10.1.1", "255.255.255.0"))
+
+iface2 = node2.addInterface("to_operator_A")
+iface2.component_id = "eth1"
+iface2.addAddress(rspec.IPv4Address("10.10.1.2", "255.255.255.0"))
+
+link = request.LAN("lan")
+link.addInterface(iface1)
+link.addInterface(iface2)
+
+pc.printRequestRSpec(request)
