@@ -10,6 +10,7 @@ pc = portal.Context()
 node_types = [
     ("d430", "Emulab, d430"),
     ("d740", "Emulab, d740"),
+    ("m510", "Emulab, m510"),
 ]
 
 
