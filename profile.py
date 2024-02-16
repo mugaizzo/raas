@@ -79,11 +79,15 @@ node2.addService(rspec.Execute(shell="bash", command="/local/repository/bin/depl
 iface1 = node.addInterface("to_operator_B")
 iface1.component_id = "eth1"
 iface1.addAddress(rspec.IPv4Address("10.10.1.5", "255.255.0.0"))
+iface1.addAddress(rspec.IPv4Address("10.10.1.251", "255.255.0.0"))
+iface1.addAddress(rspec.IPv4Address("10.10.1.252", "255.255.0.0"))
 
 
 iface2 = node2.addInterface("to_operator_A")
 iface2.component_id = "eth1"
 iface2.addAddress(rspec.IPv4Address("10.10.2.5", "255.255.0.0"))
+iface2.addAddress(rspec.IPv4Address("10.10.2.251", "255.255.0.0"))
+iface2.addAddress(rspec.IPv4Address("10.10.2.252", "255.255.0.0"))
 
 
 link = request.LAN("lan")
