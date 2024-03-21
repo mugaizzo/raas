@@ -17,6 +17,11 @@ node_types = [
 node_os = [ "urn:publicid:IDN+emulab.net+image+emulab-ops//UBUNTU22-64-STD", "urn:publicid:IDN+emulab.net+image+emulab-ops//CENTOS8S-64-STD", "urn:publicid:IDN+emulab.net+image+emulab-ops//CENTOS9S-64-STD"]
 
 
+DEFAULT_SRS_HASHES = {
+    "srsRAN_4G": "release_23_04_1",
+    "srsRAN_Project": "release_23_5",
+}
+
 
 pc.defineParameter(
     name="node1type",
@@ -68,6 +73,11 @@ node.addService(rspec.Execute(shell="bash", command="sudo cp /local/repository/e
 node.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/node1_ip_assignment.sh"))
 node.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/edit_hosts_node1.sh"))
 node.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/run_core_tmux.sh"))
+for srs_type, type_hash in DEFAULT_SRS_HASHES.items():
+    cmd = "{} '{}' {}".format(SRS_DEPLOY_SCRIPT, type_hash, srs_type)
+    node.addService(rspec.Execute(shell="bash", command=cmd))
+
+
 
 
 
@@ -79,6 +89,10 @@ node2.addService(rspec.Execute(shell="bash", command="sudo cp /local/repository/
 node2.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/node2_ip_assignment.sh"))
 node2.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/edit_hosts_node2.sh"))
 node2.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/run_core_tmux.sh"))
+for srs_type, type_hash in DEFAULT_SRS_HASHES.items():
+    cmd = "{} '{}' {}".format(SRS_DEPLOY_SCRIPT, type_hash, srs_type)
+    node2.addService(rspec.Execute(shell="bash", command=cmd))
+
 
 
 
