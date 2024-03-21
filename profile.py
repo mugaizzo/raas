@@ -90,7 +90,7 @@ node2.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin
 node2.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/edit_hosts_node2.sh"))
 node2.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/run_core_tmux.sh"))
 for srs_type, type_hash in DEFAULT_SRS_HASHES.items():
-    cmd = "{} '{}' {}".format(SRS_DEPLOY_SCRIPT, type_hash, srs_type)
+    cmd = "{} '{}' {}".format( "sudo /local/repository/bin/deploy-srs.sh",type_hash, srs_type)
     node2.addService(rspec.Execute(shell="bash", command=cmd))
 
 
