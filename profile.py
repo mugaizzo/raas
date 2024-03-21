@@ -66,6 +66,8 @@ node.disk_image = params.node1_ostype
 node.addService(rspec.Execute(shell="bash", command="/local/repository/bin/deploy-open5gs.sh"))
 node.addService(rspec.Execute(shell="bash", command="sudo cp /local/repository/etc/node1/* /var/tmp/open5gs/configs/open5gs/"))
 node.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/node1_ip_assignment.sh"))
+node.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/edit_hosts_node1.sh"))
+node.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/run_core_tmux.sh"))
 
 
 
@@ -75,6 +77,8 @@ node2.disk_image = params.node2_ostype
 node2.addService(rspec.Execute(shell="bash", command="/local/repository/bin/deploy-open5gs.sh"))
 node2.addService(rspec.Execute(shell="bash", command="sudo cp /local/repository/etc/node2/* /var/tmp/open5gs/configs/open5gs/"))
 node2.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/node2_ip_assignment.sh"))
+node2.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/edit_hosts_node2.sh"))
+node2.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/run_core_tmux.sh"))
 
 
 
