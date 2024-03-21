@@ -65,6 +65,7 @@ node.hardware_type = params.node1type
 node.disk_image = params.node1_ostype
 node.addService(rspec.Execute(shell="bash", command="/local/repository/bin/deploy-open5gs.sh"))
 node.addService(rspec.Execute(shell="bash", command="sudo cp /local/repository/etc/node1/* /var/tmp/open5gs/configs/open5gs/"))
+node.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/node1_ip_assignment.sh"))
 
 
 
@@ -73,6 +74,7 @@ node2.hardware_type = params.node2type
 node2.disk_image = params.node2_ostype
 node2.addService(rspec.Execute(shell="bash", command="/local/repository/bin/deploy-open5gs.sh"))
 node2.addService(rspec.Execute(shell="bash", command="sudo cp /local/repository/etc/node2/* /var/tmp/open5gs/configs/open5gs/"))
+node2.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/node2_ip_assignment.sh"))
 
 
 
@@ -82,15 +84,15 @@ node2.addService(rspec.Execute(shell="bash", command="sudo cp /local/repository/
 iface1 = node.addInterface("to_operator_B")
 iface1.component_id = "eth1"
 iface1.addAddress(rspec.IPv4Address("10.10.1.5", "255.255.0.0"))
-iface1.addAddress(rspec.IPv4Address("10.10.1.251", "255.255.0.0"))
-iface1.addAddress(rspec.IPv4Address("10.10.1.252", "255.255.0.0"))
+#iface1.addAddress(rspec.IPv4Address("10.10.1.251", "255.255.0.0"))
+#iface1.addAddress(rspec.IPv4Address("10.10.1.252", "255.255.0.0"))
 
 
 iface2 = node2.addInterface("to_operator_A")
 iface2.component_id = "eth1"
 iface2.addAddress(rspec.IPv4Address("10.10.2.5", "255.255.0.0"))
-iface2.addAddress(rspec.IPv4Address("10.10.2.251", "255.255.0.0"))
-iface2.addAddress(rspec.IPv4Address("10.10.2.252", "255.255.0.0"))
+#iface2.addAddress(rspec.IPv4Address("10.10.2.251", "255.255.0.0"))
+#iface2.addAddress(rspec.IPv4Address("10.10.2.252", "255.255.0.0"))
 
 
 link = request.LAN("lan")
