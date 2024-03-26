@@ -77,6 +77,7 @@ for srs_type, type_hash in DEFAULT_SRS_HASHES.items():
     cmd = "{} '{}' {}".format("sudo /local/repository/bin/deploy-srs.sh", type_hash, srs_type)
     node.addService(rspec.Execute(shell="bash", command=cmd))
 
+node.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/install-user-node1.sh"))
 
 
 
@@ -93,6 +94,7 @@ for srs_type, type_hash in DEFAULT_SRS_HASHES.items():
     cmd = "{} '{}' {}".format( "sudo /local/repository/bin/deploy-srs.sh",type_hash, srs_type)
     node2.addService(rspec.Execute(shell="bash", command=cmd))
 
+node2.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/install-user-node2.sh"))
 
 
 
