@@ -11,7 +11,8 @@ node_types = [
     ("d430", "Emulab, d430"),
     ("d740", "Emulab, d740"),
     ("m510", "Emulab, m510"),
-    ("m410", "Emulab, m410"),
+    ("m400", "Emulab, m400"),
+    ("xl170", "Emulab, xl170"),
 ]
 
 
