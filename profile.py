@@ -73,7 +73,7 @@ node.addService(rspec.Execute(shell="bash", command="/local/repository/bin/deplo
 node.addService(rspec.Execute(shell="bash", command="sudo cp /local/repository/etc/node1/* /var/tmp/open5gs/configs/open5gs/"))
 node.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/node1_ip_assignment.sh"))
 node.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/edit_hosts_node1.sh"))
-node.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/run_core_tmux.sh"))
+node.addService(rspec.Execute(shell="bash", command="/local/repository/bin/run_core_tmux.sh"))
 for srs_type, type_hash in DEFAULT_SRS_HASHES.items():
     cmd = "{} '{}' {}".format("sudo /local/repository/bin/deploy-srs.sh", type_hash, srs_type)
     node.addService(rspec.Execute(shell="bash", command=cmd))
@@ -90,7 +90,7 @@ node2.addService(rspec.Execute(shell="bash", command="/local/repository/bin/depl
 node2.addService(rspec.Execute(shell="bash", command="sudo cp /local/repository/etc/node2/* /var/tmp/open5gs/configs/open5gs/"))
 node2.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/node2_ip_assignment.sh"))
 node2.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/edit_hosts_node2.sh"))
-node2.addService(rspec.Execute(shell="bash", command="sudo /local/repository/bin/run_core_tmux.sh"))
+node2.addService(rspec.Execute(shell="bash", command="/local/repository/bin/run_core_tmux.sh"))
 for srs_type, type_hash in DEFAULT_SRS_HASHES.items():
     cmd = "{} '{}' {}".format( "sudo /local/repository/bin/deploy-srs.sh",type_hash, srs_type)
     node2.addService(rspec.Execute(shell="bash", command=cmd))
