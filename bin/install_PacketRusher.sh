@@ -3,7 +3,7 @@
 set -ex
 
 
-sudo apt install build-essential linux-headers-generic make git wget tar linux-modules-extra-$(uname -r)
+sudo apt install -y  build-essential linux-headers-generic make git wget tar linux-modules-extra-$(uname -r)
 
 
 # Warning this command will remove your existing local Go installation if you have one
