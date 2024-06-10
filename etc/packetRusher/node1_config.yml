@@ -22,8 +22,8 @@ ue:
   dnn: "internet"
   routingindicator: "0000"
   hplmn:
-    mcc: "999"
-    mnc: "70"
+    mcc: "001"
+    mnc: "01"
   snssai:
     sst: 01
       # sd: "000001" # optional, can be removed if not used

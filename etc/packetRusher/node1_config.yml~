@@ -1,0 +1,44 @@
+gnodeb:
+  controlif:
+    ip: "10.10.1.5"
+    port: 9487
+  dataif:
+    ip: "10.10.1.251"
+    port: 2152
+  plmnlist:
+    mcc: "999"
+    mnc: "70"
+    tac: "000001"
+    gnbid: "000008"
+  slicesupportlist:
+    sst: "01"
+      # sd: "000001" # optional, can be removed if not used
+ue:
+  msin: "0000000001"
+  key: "00112233445566778899aabbccddeeff"
+  opc: "63BFA50EE6523365FF14C1F45F88737D"
+  amf: "8000"
+  sqn: "00000000"
+  dnn: "internet"
+  routingindicator: "0000"
+  hplmn:
+    mcc: "999"
+    mnc: "70"
+  snssai:
+    sst: 01
+      # sd: "000001" # optional, can be removed if not used
+  integrity:
+    nia0: false
+    nia1: false
+    nia2: true
+    nia3: false
+  ciphering:
+    nea0: true
+    nea1: false
+    nea2: true
+    nea3: false
+amfif:
+  - ip: "10.10.1.5"
+    port: 38412
+logs:
+  level: 4
