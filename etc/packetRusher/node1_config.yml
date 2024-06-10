@@ -3,7 +3,7 @@ gnodeb:
     ip: "10.10.1.5"
     port: 9487
   dataif:
-    ip: "10.10.1.5"
+    ip: "10.10.1.251"
     port: 2152
   plmnlist:
     mcc: "999"
