@@ -20,6 +20,8 @@ tmux new-window -t my_session  # Create forth window
 tmux split-window -t my_session:3 -v
 tmux split-window -t my_session:3 -v
 
+tmux new-window -t my_session  # Create fifth window
+tmux split-window -t my_session:4 -v
 
 tmux send-keys -t "my_session:0.0" 'sudo ./install/bin/open5gs-nrfd -c configs/open5gs/nrf.yaml.in' Enter
 tmux send-keys -t "my_session:0.1" 'sudo ./install/bin/open5gs-scpd -c configs/open5gs/scp.yaml.in' Enter
@@ -36,4 +38,6 @@ tmux send-keys -t "my_session:2.2" 'sudo ./install/bin/open5gs-pcfd -c configs/o
 tmux send-keys -t "my_session:3.0" 'sudo ./install/bin/open5gs-nssfd -c configs/open5gs/nssf.yaml.in' Enter
 tmux send-keys -t "my_session:3.1" 'sudo ./install/bin/open5gs-bsfd -c configs/open5gs/bsf.yaml.in' Enter
 tmux send-keys -t "my_session:3.2" 'sudo ./install/bin/open5gs-udrd -c configs/open5gs/udr.yaml.in' Enter
+
+tmux send-keys -t "my_session:4.0" 'sudo ~/PacketRusher/packetrusher --config /local/repository/etc/packetRusher/node1_config.yml' Enter
 
