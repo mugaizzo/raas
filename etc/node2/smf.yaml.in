@@ -22,7 +22,7 @@ smf:
       - address: 127.0.0.4
     client:
       upf:
-        - address: 127.0.0.7
+        - address: 10.10.2.5
   gtpc:
     server:
       - address: 127.0.0.4
