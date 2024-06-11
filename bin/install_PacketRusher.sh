@@ -16,8 +16,8 @@ export PATH=$PATH:/usr/local/go/bin
 source $HOME/.profile
 
 
-git clone https://github.com/HewlettPackard/PacketRusher # or download the ZIP from https://github.com/HewlettPackard/PacketRusher/archive/refs/heads/master.zip and upload it to your Linux server
-cd PacketRusher && echo "export PACKETRUSHER=$PWD" >> $HOME/.profile && source $HOME/.profile
+git clone https://github.com/HewlettPackard/PacketRusher  ~/PacketRusher # or download the ZIP from https://github.com/HewlettPackard/PacketRusher/archive/refs/heads/master.zip and upload it to your Linux server
+cd ~/PacketRusher && echo "export PACKETRUSHER=$PWD" >> $HOME/.profile && source $HOME/.profile
 
 
 cd $PACKETRUSHER/lib/gtp5g
