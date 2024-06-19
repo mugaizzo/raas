@@ -10,13 +10,14 @@ global:
 upf:
   pfcp:
     server:
-      - address: 10.10.2.5
+      - address: node2_pub_IP # node2 public IP
+        port: 8806
     client:
 #      smf:     #  UPF PFCP Client try to associate SMF PFCP Server
 #        - address: 127.0.0.4
   gtpu:
     server:
-      - address: 10.10.2.5
+      - address: node2_pub_IP # node2 public IP
   session:
     - subnet: 10.45.0.1/16
     - subnet: 2001:db8:cafe::1/48

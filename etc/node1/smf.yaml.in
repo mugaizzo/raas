@@ -19,11 +19,13 @@ smf:
         - uri: http://127.0.0.200:7777
   pfcp:
     server:
-      - address: 10.10.1.5 
+      - address: node1_pub_IP # node1 public ip 
     client:
       upf:
-        - address: 10.10.1.252
-        - address: 10.10.2.5
+        - address: node1_pub_IP # node1 public ip
+          port: 8806
+        - address: node2_pub_IP   # node2 public IP 
+          port: 8806
   gtpc:
     server:
       - address: 127.0.0.4

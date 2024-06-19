@@ -22,7 +22,8 @@ smf:
       - address: 127.0.0.4
     client:
       upf:
-        - address: 10.10.2.5
+        - address: node2_pub_IP # node2 public IP
+          port: 8806
   gtpc:
     server:
       - address: 127.0.0.4

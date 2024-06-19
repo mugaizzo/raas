@@ -18,14 +18,14 @@ sepp:
     n32:
       server:
         - sender: sepp2.localdomain
-          address: 10.10.2.251
+          address: node2_pub_IP # node2 public IP
           port: 7777
           n32f:
-            address: 10.10.2.252
-            port: 7777
+            address: node2_pub_IP #lindoe2_pub_IP
+            port: 7778
       client:
         sepp:
           - receiver: sepp1.localdomain
-            uri: http://10.10.1.251:7777
+            uri: http://node1_pub_IP:7777 # node1 public ip 
             n32f:
-              uri: http://10.10.1.252:7777
+              uri: http://node1_pub_IP:7778 # node1 public ip
