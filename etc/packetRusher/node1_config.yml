@@ -1,9 +1,9 @@
 gnodeb:
   controlif:
-    ip: "node1_pub_ip" # node1 public ip
+    ip: "node1_pub_IP" # node1 public ip
     port: 9487
   dataif:
-    ip: "node1_pub_ip" # node1 public ip
+    ip: "node1_pub_IP" # node1 public ip
     port: 2152
   plmnlist:
     mcc: "999"
@@ -38,7 +38,7 @@ ue:
     nea2: true
     nea3: false
 amfif:
-  - ip: "node1_pub_ip" # node1 public ip
+  - ip: "node1_pub_IP" # node1 public ip
     port: 38412
 logs:
   level: 4
