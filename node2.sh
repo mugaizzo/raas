@@ -12,7 +12,7 @@ fi
 remote_host="$1"
 
 ~/raa-s-global-scripts/bin/deploy-open5gs.sh #runs smoothly
-~/raa-s-global-scripts/bin/expand_pub_ip_node1.sh $remote_host # needs testing 
+~/raa-s-global-scripts/bin/expand_pub_ip_node2.sh $remote_host # needs testing 
 sudo cp ~/raa-s-global-scripts/etc/node2/* /var/tmp/open5gs/configs/open5gs/ #runs smoothly
 sudo ~/raa-s-global-scripts/bin/edit_hosts_node2.sh # works smoothly
 ~/raa-s-global-scripts/bin/install_PacketRusher.sh # works smoothly
