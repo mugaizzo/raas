@@ -1,6 +1,6 @@
 # Introduction
 
-This is the artifact work for RaaS paper, the easiest way to run the experiment is to use [Powder wireless](powderlink), and [this](ted) experiment. however in case you want to run the experiment in your own servers, you prefere specific geograghical locations, or you are not a powder user. use this repo.
+This is the artifact work for RaaS paper, the easiest way to run the experiment is to use [Powder wireless](https://powderwireless.net/), and [this](https://www.powderwireless.net/show-profile.php?uuid=abed6228-cad1-11ee-9f39-e4434b2381fc) experiment. however in case you want to run the experiment in your own servers, you prefere specific geograghical locations, or you are not a powder user. use this repo.
 
 ## Requirments
 
