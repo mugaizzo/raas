@@ -63,3 +63,26 @@ To run the test go the UE panel and run:
 ```bash
 sudo ~/PacketRusher/packetrusher --config ~/raa-s-global-scripts/etc/packetRusher/node1_config.yml ue
 ```
+
+Tshark Command:
+
+```
+tshark -l -i en0 -i llw0 -i awdl0 -w raas_v1.pcap
+```
+
+Iperf3 commands:
+Server
+
+```
+sudo iperf3 -s -p 11225
+```
+
+Client"UE":
+
+```
+sudo ip vrf exec vrf0000000001 iperf3 -c IPERF_SERVER -p PORT -t 9000
+```
+
+
+
+NOTE: update nodex.sh scripts to install tshark & iperf3
