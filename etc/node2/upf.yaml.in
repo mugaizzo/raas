@@ -1,5 +1,6 @@
 logger:
-  file: /var/tmp/open5gs/install/var/log/open5gs/upf.log
+  file:
+    path: /var/tmp/open5gs/install/var/log/open5gs/upf.log
 #  level: info   # fatal|error|warn|info(default)|debug|trace
 
 global:
@@ -19,8 +20,10 @@ upf:
     server:
       - address: node2_pub_IP # node2 public IP
   session:
-    - subnet: 10.45.0.1/16
-    - subnet: 2001:db8:cafe::1/48
+    - subnet: 10.45.0.0/16
+      gateway: 10.45.0.1
+    - subnet: 2001:db8:cafe::/48
+      gateway: 2001:db8:cafe::1
   metrics:
     server:
       - address: 127.0.0.7

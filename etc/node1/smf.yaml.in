@@ -1,5 +1,7 @@
 logger:
-  file: /var/tmp/open5gs/install/var/log/open5gs/smf.log
+  file:
+    path: /var/tmp/open5gs/install/var/log/open5gs/smf.log
+  
 #  level: info   # fatal|error|warn|info(default)|debug|trace
 
 global:
@@ -22,10 +24,12 @@ smf:
       - address: node1_pub_IP # node1 public ip 
     client:
       upf:
-        - address: node1_pub_IP # node1 public ip
+        - address: 127.22.22.22 # node1 public IP
           port: 8806
-        - address: node2_pub_IP   # node2 public IP 
+        - address: node2_pub_remote_IP # node2 public IP 
           port: 8806
+        - address: 127.33.33.33 # node1 public IP
+          port: 8808
   gtpc:
     server:
       - address: 127.0.0.4
@@ -37,8 +41,10 @@ smf:
       - address: 127.0.0.4
         port: 9090
   session:
-    - subnet: 10.45.0.1/16
-    - subnet: 2001:db8:cafe::1/48
+    - subnet: 10.45.0.0/16
+      gateway: 10.45.0.1
+    - subnet: 2001:db8:cafe::/48
+      gateway: 2001:db8:cafe::1
   dns:
     - 8.8.8.8
     - 8.8.4.4

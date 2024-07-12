@@ -1,5 +1,6 @@
 logger:
-  file: /var/tmp/open5gs/install/var/log/open5gs/sepp.log
+  file: 
+    path: /var/tmp/open5gs/install/var/log/open5gs/sepp.log
 #    level: info   # fatal|error|warn|info(default)|debug|trace
 
 global:
@@ -26,6 +27,6 @@ sepp:
       client:
         sepp:
           - receiver: sepp1.localdomain
-            uri: http://node1_pub_IP:7777 # node1 public ip 
+            uri: http://node1_pub_remote_IP:7777 # node1 public ip 
             n32f:
-              uri: http://node1_pub_IP:7778 # node1 public ip
+              uri: http://node1_pub_remote_IP:7778 # node1 public ip
