@@ -27,6 +27,6 @@ sepp:
     client:
       sepp:
         - receiver: sepp2.localdomain
-          uri: http://node2_pub_IP:7777  # node2 public IP
+          uri: http://node2_pub_remote_IP:7777  # node2 public IP
           n32f:
-            uri: http://node2_pub_IP:7778  # node2 public IP
+            uri: http://node2_pub_remote_IP:7778  # node2 public IP
