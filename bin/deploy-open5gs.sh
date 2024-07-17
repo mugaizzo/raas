@@ -34,7 +34,7 @@ sudo apt install -y python3-pip python3-setuptools python3-wheel ninja-build bui
 sudo git clone https://github.com/open5gs/open5gs /var/tmp/open5gs
 # sudo git clone https://gitlab.flux.utah.edu/mugahed/raas-source-code.git /var/tmp/raas
 
-# sudo mkdir /var/tmp/open5gs && sudo tar -xvzf community_images.tar.gz -C /var/tmp/open5gs && sudo mv /var/tmp/open5gs/open5gs_smf_slct_fun/* /var/tmp/open5gs/
+# sudo mkdir /var/tmp/open5gs && sudo tar -xvzf /var/tmp/raas/open5gs_smf_slct_fun.tar.gz -C /var/tmp/open5gs && sudo mv /var/tmp/open5gs/open5gs_smf_slct_fun/* /var/tmp/open5gs/ 
 
 cd /var/tmp/open5gs
 sudo meson build --prefix=`pwd`/install
