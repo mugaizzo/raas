@@ -19,7 +19,6 @@ upf:
   gtpu:
     server:
       - address: node1_pub_IP # node1 public ip
-        port: 2516
   session:
     - subnet: 10.45.0.0/16
       gateway: 10.45.0.1
