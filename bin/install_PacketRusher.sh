@@ -2,6 +2,7 @@
 
 set -ex
 
+sudo apt update 
 
 sudo apt install -y  build-essential linux-headers-generic make git wget tar linux-modules-extra-$(uname -r)
 
