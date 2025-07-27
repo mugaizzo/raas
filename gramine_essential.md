@@ -52,6 +52,7 @@ docker run hello-world
 ## development workflow
 
 add tun interface:
+
 ```bash
 sudo ip tuntap add name ogstun mode tun
 sudo ip addr add 10.45.0.1/16 dev ogstun
@@ -59,10 +60,11 @@ sudo ip addr add 2001:db8:cafe::1/48 dev ogstun
 sudo ip link set ogstun up
 
 ```
+
 Change Dockerfile then build
 
 ```bash
-docker build  -t open5gsapt .
+docker build  --no-cache -t open5gsapt .
 ```
 
 build gramine base image:
@@ -87,7 +89,7 @@ sign image command:
 docker run command:
 
 ```bash
-docker run --rm --cap-add=NET_ADMIN --device=/dev/net/tun --device=/dev/sgx_enclave -v /var/run/aesmd/aesm.socket:/var/run/aesmd/aesm.socket -it --entrypoint /bin/bash gsc-open5gsapt
+docker run --rm --cap-add=NET_ADMIN --network=host --device=/dev/net/tun --device=/dev/sgx_enclave -v /var/run/aesmd/aesm.socket:/var/run/aesmd/aesm.socket -it --entrypoint /bin/bash gsc-open5gsapt
 ```
 
 ## helper files
@@ -145,6 +147,44 @@ RUN git clone --recursive https://github.com/open5gs/open5gs && cd open5gs && \
     ninja -C build && cd build && ninja install && \
     mkdir -p /open5gs/install/include
 
+ENTRYPOINT ["./entrypoint.sh"]
+# CMD ["/bin/bash"]
+
+
+```
+
+entrypoint:
+
+```bash
+#!/bin/bash
+
+#set -eo pipefail
+
+
+# tun iface create
+function tun_create {
+    if ! grep "ogstun" /proc/net/dev > /dev/null; then
+        echo "Creating ogstun device"
+        ip tuntap add name ogstun mode tun
+    fi
+
+    ip addr del $IPV4_TUN_ADDR dev ogstun 2> /dev/null || true
+    ip addr add $IPV4_TUN_ADDR dev ogstun;
+
+    sysctl -w net.ipv6.conf.all.disable_ipv6=0;
+    ip addr del $IPV6_TUN_ADDR dev ogstun 2> /dev/null || true
+    ip addr add $IPV6_TUN_ADDR dev ogstun
+
+    ip link set ogstun up
+    sh -c "echo 1 > /proc/sys/net/ipv4/ip_forward";
+    if [ "$ENABLE_NAT" = true ] ; then
+      iptables -t nat -A POSTROUTING -s $IPV4_TUN_SUBNET ! -o ogstun -j MASQUERADE;
+    fi
+}
+
+#tun_create
+
+sleep infinity
 ```
 
 ### config.yaml
@@ -171,4 +211,36 @@ Gramine:
   Image: "graminebase"
   Repository: "https://github.com/gramineproject/gramine.git"
   Branch: "master"
+```
+
+
+generic.manifest
+```
+sgx.enclave_size = "4G"
+sgx.max_threads = 8
+#sgx.trusted_files = [
+#  "file:/gramine/app_files/entrypoint.manifest",  # unused entry, only to test merging of manifests
+#]
+
+libos.entrypoint = "/entrypoint.sh"
+
+fs.mounts = [
+  { path = "/entrypoint.sh", uri = "file:{{ .entrypoint_path }}" }, # GSC will replace .entrypoint_path with the actual path
+  { path = "/bin/bash", uri = "file:/bin/bash" }, # entrypoint uses bash
+  { path = "/usr/bin/ip", uri = "file:/usr/bin/ip" },
+  { path = "/usr/bin/sysctl", uri = "file:/usr/bin/sysctl" },
+  { path = "/usr/sbin/iptables", uri = "file:/usr/sbin/iptables" },
+  { path = "/proc/net/dev", uri = "file:/proc/net/dev", type = "host_file" }, # Need to access host's /proc/net/dev
+  { path = "/proc/sys/net/ipv4/ip_forward", uri = "file:/proc/sys/net/ipv4/ip_forward", type = "host_file" }, # For ip_forward
+  { path = "/open5gs/install/bin/open5gs-upfd", uri = "file:/open5gs/install/bin/open5gs-upfd" },
+
+]
+
+sgx.allowed_files = [
+  "/dev/net/tun",
+  "/dev/sgx_enclave",
+  "/var/run/aesmd/aesm.socket",
+]
+
+
 ```
