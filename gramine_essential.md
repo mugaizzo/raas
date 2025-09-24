@@ -70,7 +70,7 @@ docker build  --no-cache -t open5gsapt .
 build gramine base image:
 
 ```bash
-./gsc build-gramine graminebase -c config.yaml.graminebase
+(cd ~/gsc && ./gsc build-gramine graminebase -c config.yaml.graminebase)
 
 ```
 
@@ -243,4 +243,11 @@ sgx.allowed_files = [
 ]
 
 
+```
+
+
+## direction approach command
+
+```bash 
+gramine-sgx-sign --manifest open5gs-upfd.manifest  --output open5gs-upfd.manifest.sgx &&  sudo gramine-sgx open5gs-upfd
 ```
