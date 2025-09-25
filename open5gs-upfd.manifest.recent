@@ -1,8 +1,8 @@
 sgx.enclave_size = "4G"
 sgx.max_threads = 16
 libos.entrypoint = "/users/mugahed/open5gs/install/bin/open5gs-upfd"
-loader.argv = ["/users/mugahed/open5gs/install/bin/open5gs-upfd", "-c", "/users/mugahed/open5gs/install/etc/open5gs/upf.yaml", "-e", "debug"]
-loader.log_level = "debug"
+loader.argv = ["/users/mugahed/open5gs/install/bin/open5gs-upfd", "-c", "/users/mugahed/open5gs/install/etc/open5gs/upf.yaml", "-l", "/var/log/upf.log" ]
+#loader.log_level = "debug"
 
 fs.root =  "file:/"
 
@@ -13,8 +13,11 @@ fs.mounts = [
 #  { path = "/dev/net/tun", uri = "file:/dev/net/tun"  },
 #  { path = "/dev/urandom", uri = "file:/dev/urandom"  },
 #    { path = "/", uri = "file:/", type = "chroot" },
-    { path = "/users/mugahed/open5gs/install/bin/open5gs-upfd", uri = "file:/users/mugahed/open5gs/install/bin/open5gs-upfd" },
-    { path = "/users/mugahed/open5gs/install/etc/open5gs/upf.yaml", uri = "file:/users/mugahed/open5gs/install/etc/open5gs/upf.yaml" },
+{ path = "/users/mugahed/open5gs/install/bin/open5gs-upfd", uri = "file:/users/mugahed/open5gs/install/bin/open5gs-upfd" },
+{ path = "/users/mugahed/open5gs/install/etc/open5gs/upf.yaml", uri = "file:/users/mugahed/open5gs/install/etc/open5gs/upf.yaml" },
+#{ path = "/users/mugahed/open5gs/install/var/log/open5gs/upf.log", uri = "file:/users/mugahed/open5gs/install/var/open5gs/upf.log"},
+#{ path = "/users/mugahed/upf.log", uri = "file:/users/mugahed/upf.log"},
+#{ path = "/users/mugahed/open5gs/install/lib/x86_64-linux-gnu/libogsmetrics.so.2", uri = "file:/users/mugahed/open5gs/install/lib/x86_64-linux-gnu/libogsmetrics.so.2" },
     { path = "/var", uri = "file:/var", type ="chroot" },
     { path = "/dev", uri = "file:/dev", type = "chroot" },
     { path = "/proc", uri = "file:/proc", type = "chroot" },
@@ -22,6 +25,7 @@ fs.mounts = [
     { path = "/lib", uri = "file:/lib", type = "chroot" },
     { path = "/lib64", uri = "file:/lib64", type = "chroot" },
     { path = "/sys", uri = "file:/sys", type = "chroot" },
+    { path = "/users/mugahed/open5gs/install/lib/x86_64-linux-gnu", uri = "file:/users/mugahed/open5gs/install/lib/x86_64-linux-gnu", type = "chroot" },
     { path = "/usr/lib/x86_64-linux-gnu", uri = "file:/usr/lib/x86_64-linux-gnu", type = "chroot" },
     { path = "/lib/x86_64-linux-gnu", uri = "file:/lib/x86_64-linux-gnu", type = "chroot" },
 ]
@@ -41,9 +45,12 @@ sgx.trusted_files = [
     "file:/users/mugahed/open5gs/install/etc/open5gs/upf.yaml",
     # Optional log output path
 #    "file:/var/log/open5gs/upf.log",
+#    "file:/users/mugahed/upf.log",
 
-    "file:/users/mugahed/open5gs/install/lib/x86_64-linux-gnu/libogsmetrics.so.2",
     "file:/users/mugahed/open5gs/install/lib/x86_64-linux-gnu/libprom.so",
+    "file:/users/mugahed/open5gs/install/lib/x86_64-linux-gnu/libogsmetrics.so.2",
+    "file:/users/mugahed/open5gs/install/lib/x86_64-linux-gnu/libogsmetrics.so.2.7.6",
+    "file:/users/mugahed/open5gs/install/var/log/open5gs/upf.log",
     "file:/usr/lib/x86_64-linux-gnu/libmicrohttpd.so.12",
     "file:/lib/x86_64-linux-gnu/libgnutls.so.30",
     "file:/lib/x86_64-linux-gnu/libp11-kit.so.0",
@@ -84,7 +91,13 @@ sgx.trusted_files = [
 
 
 sgx.allowed_files = [
-    "file:/var/log/open5gs/upf.log",
+    "file:/users/mugahed/open5gs/install/var/log/open5gs/upf.log",
+    "file:/var/log/upf.log",
+    "file:/usr/lib/x86_64-linux-gnu/libtalloc.so.2",
+    "file:/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+    "file:/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+    "file:/usr/lib/x86_64-linux-gnu/libc.so.6",
+    "file:/usr/lib/x86_64-linux-gnu/libmicrohttpd.so.12",
     "file:/dev/net/tun",
     "file:/dev/sgx_enclave",
     "file:/dev/sgx_provision",
