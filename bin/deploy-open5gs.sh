@@ -15,7 +15,13 @@ sudo apt install -y mongodb-org
 
 sudo systemctl start mongod
 sudo systemctl status mongod
-sudo systemctl enable mongod
+#sudo systemctl enable mongod
+
+# nat port forwarding 
+sudo sysctl -w net.ipv4.ip_forward=1
+sudo systemctl stop ufw
+#sudo iptables -I FORWARD 1 -j ACCEPT
+#sudo iptables -t nat -A POSTROUTING -o enp0s3 -j MASQUERADE
 
 
 sudo ip tuntap add name ogstun mode tun
@@ -31,11 +37,14 @@ sudo ip link set ogstun up
 sudo apt install -y python3-pip python3-setuptools python3-wheel ninja-build build-essential flex bison git cmake libsctp-dev libgnutls28-dev libgcrypt-dev libssl-dev libidn11-dev libmongoc-dev libbson-dev libyaml-dev libnghttp2-dev libmicrohttpd-dev libcurl4-gnutls-dev libnghttp2-dev libtins-dev libtalloc-dev meson
 
 
-sudo git clone https://github.com/open5gs/open5gs /var/tmp/open5gs
+# sudo git clone https://github.com/open5gs/open5gs /var/tmp/open5gs
 # sudo git clone https://gitlab.flux.utah.edu/mugahed/raas-source-code.git /var/tmp/raas
+
+sudo git clone https://github.com/mugaizzo/open5gs /var/tmp/open5gs
 
 # sudo mkdir /var/tmp/open5gs && sudo tar -xvzf /var/tmp/raas/open5gs_smf_slct_fun.tar.gz -C /var/tmp/open5gs && sudo mv /var/tmp/open5gs/open5gs_smf_slct_fun/* /var/tmp/open5gs/ 
 
 cd /var/tmp/open5gs
-sudo meson build --prefix=`pwd`/install
+sudo git checkout nonblocking
+sudo meson build --prefix="$(pwd)"/install
 sudo ninja -C build install

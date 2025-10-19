@@ -1,0 +1,73 @@
+layout {
+    cwd "/users/mugahed/open5gs/"
+    default_tab_template {
+    pane size=1 borderless=true {
+        plugin location="tab-bar"
+    }
+    children
+    pane size=1 borderless=true {
+        plugin location="status-bar"
+    }
+  }
+   tab name="nrf/scp/sepp" {
+    pane name="nrf" {
+      command "sudo"
+      args "./install/bin/open5gs-nrfd" //"-c" "/var/tmp/open5gs/configs/open5gs/nrf.yaml.in"
+    }
+    pane name="scp"{
+      command "sudo"
+      args "./install/bin/open5gs-scpd" //"-c" "/var/tmp/open5gs/configs/open5gs/scp.yaml.in"
+    }
+    pane name="sepp"{
+      command "sudo"
+      args "./install/bin/open5gs-seppd" "-c" "configs/open5gs/sepp1.yaml.in"
+    }
+  }
+  tab name="amf/smf/upf" {
+    pane name="amf"{
+      command "sudo"
+      args "./install/bin/open5gs-amfd" //"-c" "/var/tmp/open5gs/configs/open5gs/amf.yaml.in"
+    }
+    pane name="smf"{
+      command "sudo"
+      args "./install/bin/open5gs-smfd" //"-c" "/var/tmp/open5gs/configs/open5gs/smf.yaml.in"
+    }
+    pane name="upf"{
+      command "sudo"
+      args "./install/bin/open5gs-upfd" //"-c" "/var/tmp/open5gs/configs/open5gs/upf.yaml.in"
+    }
+  }
+  tab name="ausf/udm/pcf" {
+    pane name="ausf"{
+      command "sudo"
+      args "./install/bin/open5gs-ausfd" //"-c" "/var/tmp/open5gs/configs/open5gs/ausf.yaml.in"
+    }
+    pane name="udm"{
+      command "sudo"
+      args "./install/bin/open5gs-udmd" //"-c" "/var/tmp/open5gs/configs/open5gs/udm.yaml.in"
+    }
+    pane name="pcf"{
+      command "sudo"
+      args "./install/bin/open5gs-pcfd" //"-c" "/var/tmp/open5gs/configs/open5gs/pcf.yaml.in"
+    }
+  }
+  tab name="nssf/bsf/udr" {
+    pane name="nssf"{
+      command "sudo"
+      args "./install/bin/open5gs-nssfd" //"-c" "/var/tmp/open5gs/configs/open5gs/nssf.yaml.in"
+    }
+    pane name="bsf"{
+      command "sudo"
+      args "./install/bin/open5gs-bsfd" //"-c" "/var/tmp/open5gs/configs/open5gs/bsf.yaml.in"
+    }
+    pane name="udr"{
+      command "sudo"
+      args "./install/bin/open5gs-udrd" //"-c" "/var/tmp/open5gs/configs/open5gs/udr.yaml.in"
+    }
+  }
+  tab name="empty" {
+    pane name="ue"{
+      command "bash"
+    }
+  }
+}
