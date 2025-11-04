@@ -1,5 +1,5 @@
 layout {
-    cwd "/users/mugahed/open5gs/"
+    cwd "/var/tmp/open5gs"
     default_tab_template {
     pane size=1 borderless=true {
         plugin location="tab-bar"

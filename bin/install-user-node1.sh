@@ -9,5 +9,4 @@ chmod +x open5gs-dbctl
 ./open5gs-dbctl type 999700000000001 1  # APN type IPV4
 
 
-ip netns add ue1
 

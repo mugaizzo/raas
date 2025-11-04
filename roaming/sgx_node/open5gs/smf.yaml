@@ -23,6 +23,7 @@ smf:
     client:
       upf:
         - address: 127.0.0.7
+        - address: 127.33.33.33
   gtpc:
     server:
       - address: 127.0.0.4
