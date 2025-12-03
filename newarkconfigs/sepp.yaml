@@ -1,0 +1,32 @@
+logger:
+  file: 
+    path: /var/tmp/open5gs/install/var/log/open5gs/sepp.log
+#    level: info   # fatal|error|warn|info(default)|debug|trace
+
+global:
+  max:
+    ue: 1024  # The number of UE can be increased depending on memory size.
+#    peer: 64
+
+sepp:
+  sbi:
+    server:
+      - address: 127.0.0.250
+        port: 7777
+    client:
+      scp:
+        - uri: http://127.0.0.200:7777
+  n32:
+    server:
+      - sender: sepp1.localdomain
+        address: 45.56.103.163  # node1 public ip
+        port: 7777 
+        n32f:
+          address: 45.56.103.163 # node1 public ip 
+          port: 7778 #changed from 7777
+    client:
+      sepp:
+        - receiver: sepp2.localdomain
+          uri: http://128.110.219.209:7777  # node2 public IP
+          n32f:
+            uri: http://128.110.219.209:7778  # node2 public IP
